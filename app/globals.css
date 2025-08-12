@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.container {
+  width: 1400px;
+  max-width: 100%;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('/fonts/Mona-Sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+.tiptap h1,
+.tiptap h2 {
+  font-family: 'Mona Sans', sans-serif;
+  @apply font-medium
+}
+.tiptap h1 { font-size: 24px;
+}
+.tiptap h2 { font-size: 18px;
+}
+
+body {
+  font-family: 'Inter', sans-serif !important;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Oswald', sans-serif;
+}
+
+.paint-effect-bg {
+  background: url(/brush-paint.png) no-repeat left top;
+  @apply pl-5;
+}
+.paint-effect-sm {
+  background: url(/brush-paint-sm.png) no-repeat left center;
+  @apply px-5;
+}
+
+.paint-effect-sm-bg-right {
+  background-position: top center;
+  @apply pl-3 pr-8;
+}
+
+.brush-paint-white {
+  background: url(/brush-paint-white.png) no-repeat left center;
+  @apply pl-4 pr-[200px] -ml-3;
+}
+
+.glowing-effect {
+  @apply drop-shadow-[0_0_50px_rgba(255,0,0,0.7)] sm:drop-shadow-[0_0_50px_rgba(255,0,0,0.7)] lg:drop-shadow-[0_0_180px_rgba(255,0,0,0.7)];
+  animation: glowing 3s ease-in-out infinite,
+    moving-glow 5s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  .paint-effect-bg {
+    background: url(/banner-brush-mobile.png) no-repeat left top;
+    @apply pl-3;
+  }
+  .paint-effect-sm {
+    background: url(/mobile-paint-brush2.png) no-repeat left center;
+    @apply pl-3 ml-[0px] pr-8;
+  }
+  .learning-prob {
+    background-image: none;
+    @apply p-0;
+  }
+  .how-it-works {
+    @apply pr-14;
+  }
+  .better-way span {
+    @apply pr-14;
+  }
+}
+
+@media (max-width: 374px) {
+  .hero-input {
+    @apply text-[11px];
+  }
+  .xs-tagline {
+    @apply !text-[11px];
+  }
+  .better-way {
+    /* @apply !text-[20px] */
+  }
+  .better-way span {
+    @apply text-orange-600 bg-none !px-0;
+  }
+
+  .why-wait span {
+    @apply !pr-0 bg-none px-0 mx-0 text-white !ml-[2px];
+  }
+  .how-it-works {
+    @apply text-orange-600 bg-none px-0 mx-0 ml-[5px];
+  }
+  .faq span {
+    @apply bg-none text-orange-600 px-0 mx-0;
+  }
+  .hamburger-sm {
+    @apply w-10;
+  }
+}
+
+.editor.read-only {
+  user-select: none; /* Disable text selection */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
